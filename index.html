@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101225">
+<meta name="description" content="MUNNA AI - Hindi creator tools for Instagram and YouTube.">
+<title>MUNNA AI - Your Smart Creator Assistant</title>
+<style>
+:root{--bg:#0d1020;--panel:#171b31;--panel2:#202641;--text:#f6f7ff;--muted:#aab1cc;--accent:#8b7cff;--accent2:#39c6e8;--line:#303754}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#28204e 0,#0d1020 42%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+.wrap{max-width:1000px;margin:auto;padding:22px 16px 48px}.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:34px}.brand{font-size:21px;font-weight:850;letter-spacing:.5px}.brand span{color:var(--accent)}.tag{font-size:12px;color:#c8c4ff;border:1px solid #514b86;border-radius:30px;padding:7px 11px}
+.hero{text-align:center;padding:24px 8px 30px}.orb{width:66px;height:66px;margin:0 auto 15px;border-radius:22px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:30px;box-shadow:0 10px 40px #7668ff55}.hero h1{font-size:clamp(34px,8vw,58px);margin:0;letter-spacing:-1.8px}.hero h1 span{background:linear-gradient(90deg,#a99cff,#55d8ed);color:transparent;background-clip:text}.hero p{color:var(--muted);max-width:560px;margin:12px auto 0;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:20px 0}.tool{background:linear-gradient(160deg,#1c2240,#15192d);border:1px solid var(--line);border-radius:18px;padding:17px;text-align:left;color:var(--text);cursor:pointer;transition:.2s;min-height:116px}.tool:hover,.tool.active{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 28px #0003}.tool .emoji{font-size:25px}.tool h3{margin:9px 0 4px;font-size:16px}.tool p{margin:0;color:var(--muted);font-size:12px;line-height:1.4}
+.panel{background:#151a2e;border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:16px}.panel h2{margin:0 0 5px;font-size:21px}.sub{color:var(--muted);font-size:13px;margin:0 0 17px}
+label{display:block;font-size:13px;color:#d9ddf3;margin:13px 0 7px}input,textarea,select{width:100%;background:#0e1325;color:var(--text);border:1px solid #38405f;border-radius:12px;padding:13px;font:inherit;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent)}textarea{min-height:92px;resize:vertical}
+button.primary{width:100%;margin-top:16px;border:0;border-radius:12px;padding:14px;font-size:15px;font-weight:750;color:#101225;background:linear-gradient(90deg,#a99cff,#57d8e8);cursor:pointer}
+.output{display:none;margin-top:18px;background:#0e1325;border:1px solid #394263;border-radius:14px;padding:15px}.output.show{display:block}.output-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.output-head strong{font-size:14px}.copy{background:#292f50;color:white;border:1px solid #454e77;padding:8px 12px;border-radius:9px;cursor:pointer}.result{white-space:pre-wrap;line-height:1.65;font-size:14px;color:#f0f1ff;overflow-wrap:anywhere}
+.note{color:var(--muted);font-size:12px;line-height:1.6;margin:18px 2px}.footer{text-align:center;color:#7f88a9;font-size:12px;padding-top:25px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.panel{padding:26px}.wrap{padding-top:30px}}
+@media(max-width:390px){.grid{gap:9px}.tool{padding:13px}.tool h3{font-size:14px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav"><div class="brand">✦ MUNNA <span>AI</span></div><div class="tag">CREATOR STUDIO</div></header>
+  <section class="hero">
+    <div class="orb">✦</div>
+    <h1>Your Smart <span>AI Assistant</span></h1>
+    <p>Instagram, YouTube और क्रिएटिव काम के लिए आसान हिंदी टूल्स। अपना आइडिया लिखो और शुरुआत करो!</p>
+  </section>
+
+  <div class="grid" id="tools">
+    <button class="tool active" data-type="caption"><div class="emoji">📸</div><h3>Instagram Caption</h3><p>पोस्ट के लिए कैप्शन और हैशटैग</p></button>
+    <button class="tool" data-type="youtube"><div class="emoji">▶️</div><h3>YouTube Title</h3><p>वीडियो टाइटल और हैशटैग</p></button>
+    <button class="tool" data-type="bio"><div class="emoji">👤</div><h3>Bio Generator</h3><p>प्रोफाइल के लिए छोटी बायो</p></button>
+    <button class="tool" data-type="prompt"><div class="emoji">🎨</div><h3>Photo Prompt</h3><p>फोटो एडिटिंग का प्रॉम्प्ट</p></button>
+  </div>
+
+  <section class="panel">
+    <h2 id="formTitle">Instagram Caption Generator</h2>
+    <p class="sub" id="formSub">अपने पोस्ट या फोटो के बारे में बताइए।</p>
+    <label for="topic">आपका टॉपिक</label>
+    <input id="topic" maxlength="180" placeholder="जैसे: दोस्तों के साथ शानदार शाम">
+    <label for="style">स्टाइल</label>
+    <select id="style">
+      <option value="cool">Cool / Stylish</option>
+      <option value="funny">Funny / मजेदार</option>
+      <option value="emotional">Emotional</option>
+      <option value="simple">Simple / सादा</option>
+    </select>
+    <button class="primary" id="generate">✨ Generate करें</button>
+    <div class="output" id="output">
+      <div class="output-head"><strong>आपका रिजल्ट</strong><button class="copy" id="copy">कॉपी करें</button></div>
+      <div class="result" id="result"></div>
+    </div>
+    <p class="note">ध्यान दें: यह शुरुआती मुफ्त डेमो है। अभी रिजल्ट तैयार टेम्पलेट से बनता है, किसी ऑनलाइन AI मॉडल से नहीं।</p>
+  </section>
+  <footer class="footer">© 2026 MUNNA AI · Made for creators</footer>
+</div>
+<script>
+const configs={
+ caption:{title:"Instagram Caption Generator",sub:"अपने पोस्ट या फोटो के बारे में बताइए।",placeholder:"जैसे: दोस्तों के साथ शानदार शाम"},
+ youtube:{title:"YouTube Title Generator",sub:"अपने वीडियो का विषय लिखिए।",placeholder:"जैसे: रात में डॉगी के साथ मस्ती"},
+ bio:{title:"Instagram Bio Generator",sub:"अपने बारे में कुछ शब्द लिखिए।",placeholder:"जैसे: Munna | Creator | सपने बड़े हैं"},
+ prompt:{title:"Photo Prompt Generator",sub:"बताइए कैसी फोटो बनानी या एडिट करनी है।",placeholder:"जैसे: ब्लैक जैकेट, शहर की लाइटें, नेचुरल लुक"}
+};
+let current="caption";
+const topic=document.getElementById("topic"),style=document.getElementById("style");
+document.querySelectorAll(".tool").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".tool").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");current=btn.dataset.type;
+ document.getElementById("formTitle").textContent=configs[current].title;
+ document.getElementById("formSub").textContent=configs[current].sub;
+ topic.placeholder=configs[current].placeholder;
+ document.getElementById("output").classList.remove("show");
+}));
+function makeResult(t,s,type){
+ const styles={
+  cool:{caption:"अपना अंदाज़, अपनी पहचान. ✨",youtube:"आज का दिन बना दिया! 🔥",bio:"अपनी पहचान खुद बनाओ ✨",prompt:"Premium natural portrait, cinematic soft lighting, realistic details, balanced colors, clean composition."},
+  funny:{caption:"मस्ती चालू है, टेंशन बंद! 😂",youtube:"ऐसा मजेदार वीडियो पहले नहीं देखा होगा 😂",bio:"थोड़ा मस्तीखोर 😎 | हमेशा खुश",prompt:"Playful candid portrait, natural expression, lively background, realistic photography, cheerful mood."},
+  emotional:{caption:"कुछ पल हमेशा यादों में रहते हैं. ❤️",youtube:"एक यादगार पल जो दिल छू जाएगा ❤️",bio:"दिल से जीता हूँ, सपनों के साथ ❤️",prompt:"Warm cinematic portrait, gentle natural light, thoughtful mood, realistic photography, subtle colors."},
+  simple:{caption:"छोटे-छोटे पल, बड़ी खुशियाँ।",youtube:"आज का नया वीडियो | जरूर देखें",bio:"Creator | सीख रहा हूँ, आगे बढ़ रहा हूँ",prompt:"Simple realistic photo, natural daylight, authentic details, uncluttered background, true-to-life colors."}
+ };
+ const x=styles[s]||styles.cool;
+ if(type==="caption")return `${x.caption}\n\n${t}\n\n#Instagram #PhotoOfTheDay #GoodVibes #MunnaAI`;
+ if(type==="youtube")return `${x.youtube}\n${t}\n\n#YouTube #NewVideo #HindiVlog #MunnaAI`;
+ if(type==="bio")return `${x.bio}\n${t}\n📍 India\n🎬 Creating memories`;
+ return `Create a realistic, high-quality photo based on this idea: ${t}.\n\nStyle: ${x.prompt}\nKeep the subject recognizable and the result natural. Avoid an artificial or over-edited look.`;
+}
+document.getElementById("generate").addEventListener("click",()=>{
+ const t=topic.value.trim();
+ if(!t){topic.focus();topic.placeholder="पहले अपना टॉपिक लिखिए";return;}
+ document.getElementById("result").textContent=makeResult(t,style.value,current);
+ document.getElementById("output").classList.add("show");
+});
+document.getElementById("copy").addEventListener("click",async()=>{
+ const text=document.getElementById("result").textContent;
+ try{await navigator.clipboard.writeText(text);document.getElementById("copy").textContent="कॉपी हो गया ✓";}
+ catch(e){const area=document.createElement("textarea");area.value=text;document.body.appendChild(area);area.select();document.execCommand("copy");area.remove();document.getElementById("copy").textContent="कॉपी हो गया ✓";}
+ setTimeout(()=>document.getElementById("copy").textContent="कॉपी करें",1600);
+});
+</script>
+</body>
+</html>
